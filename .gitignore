@@ -1,0 +1,211 @@
+# Datos dinámicos del servidor de correo
+maildata/mail/
+
+# Datos generados por VNC/noVNC
+user/home/.vnc/
+
+# Archivos temporales de ejecución
+*.log
+*.pid
+
+# Perfiles temporales de escritorio y navegador
+**/.cache/
+**/.mozilla/
+**/.bash_history
+
+# Cachés temporales de Thunderbird (se conserva su configuración)
+**/.thunderbird/*/cache2/
+**/.thunderbird/*/startupCache/
+**/.thunderbird/*/thumbnails/
+**/.thunderbird/*/datareporting/
+**/.thunderbird/*/crashes/
+**/.thunderbird/*/minidumps/
+
+# Datos de ejecución de Docker Mailserver
+maildata/log/
+maildata/state/
+maildata/mail/
+
+# Archivos temporales de bases de datos SQLite
+**/*-wal
+**/*-shm
+
+# Copias de seguridad de perfiles Thunderbird
+**/logins-backup.json
+**/prefs.js.bak*
+**/*.bak
+
+# Estado dinámico del perfil Thunderbird
+**/.thunderbird/*/datareporting/
+**/.thunderbird/*/ImapMail/
+**/.thunderbird/*/Mail/
+**/.thunderbird/*/storage/
+**/.thunderbird/*/extensions.json
+**/.thunderbird/*/folderCache.json
+**/.thunderbird/*/folderTree.json
+**/.thunderbird/*/global-messages-db.sqlite*
+**/.thunderbird/*/lock
+**/.thunderbird/*/permissions.sqlite*
+**/.thunderbird/*/places.sqlite*
+**/.thunderbird/*/session*.json
+**/.thunderbird/*/settings/data.safe.bin
+**/.thunderbird/*/storage.sqlite*
+**/.thunderbird/*/xulstore.json
+**/.thunderbird/*/content-prefs.sqlite*
+
+# Copias temporales generadas durante mantenimiento
+*.bak-*
+
+# Estado de sesión de Thunderbird
+**/session*.json.backup
+
+# Preferencias locales del escritorio atacante
+attacker/home/.local/share/applications/mimeapps.list
+
+# Estado local de sesiones gráficas y D-Bus
+**/.Xauthority
+**/.dbus/
+**/.xsession-errors
+**/.local/share/Trash/
+**/cookies.txt
+**/.config/mimeapps.list
+**/.local/share/applications/mimeapps.list
+
+# Datos personales y dinámicos de Thunderbird
+**/Crash Reports/
+**/.parentlock
+**/AlternateServices.txt
+**/SiteSecurityServiceState.txt
+**/addonStartup.json.lz4
+**/addons.json
+**/compatibility.ini
+**/directoryTree.json
+**/extension-preferences.json
+**/handlers.json
+**/abook.sqlite*
+**/blist.sqlite*
+**/calendar-data/
+**/cookies.sqlite*
+**/favicons.sqlite*
+**/formhistory.sqlite*
+**/history.sqlite*
+**/openpgp.sqlite*
+**/encrypted-openpgp-passphrase.txt
+**/webappsstore.sqlite*
+**/mailViews.dat
+**/pkcs11.txt
+**/search.json.mozlz4
+**/times.json
+**/virtualFolders.dat
+
+# En Thunderbird solo se versiona la configuración necesaria
+user/home/.thunderbird/
+!user/home/.thunderbird/
+user/home/.thunderbird/*
+!user/home/.thunderbird/profiles.ini
+!user/home/.thunderbird/hj38ek1r.default-release/
+user/home/.thunderbird/hj38ek1r.default-release/*
+!user/home/.thunderbird/hj38ek1r.default-release/prefs.js
+!user/home/.thunderbird/hj38ek1r.default-release/logins.json
+!user/home/.thunderbird/hj38ek1r.default-release/key4.db
+!user/home/.thunderbird/hj38ek1r.default-release/cert9.db
+
+# Estado local de sesiones gráficas y D-Bus
+**/.Xauthority
+**/.dbus/
+**/.xsession-errors
+**/.local/share/Trash/
+**/cookies.txt
+**/.config/mimeapps.list
+**/.local/share/applications/mimeapps.list
+
+# Datos personales y dinámicos de Thunderbird
+**/Crash Reports/
+**/.parentlock
+**/AlternateServices.txt
+**/SiteSecurityServiceState.txt
+**/addonStartup.json.lz4
+**/addons.json
+**/compatibility.ini
+**/directoryTree.json
+**/extension-preferences.json
+**/handlers.json
+**/abook.sqlite*
+**/blist.sqlite*
+**/calendar-data/
+**/cookies.sqlite*
+**/favicons.sqlite*
+**/formhistory.sqlite*
+**/history.sqlite*
+**/openpgp.sqlite*
+**/encrypted-openpgp-passphrase.txt
+**/webappsstore.sqlite*
+**/mailViews.dat
+**/pkcs11.txt
+**/search.json.mozlz4
+**/times.json
+**/virtualFolders.dat
+
+# En Thunderbird solo se versiona la configuración necesaria
+user/home/.thunderbird/
+!user/home/.thunderbird/
+user/home/.thunderbird/*
+!user/home/.thunderbird/profiles.ini
+!user/home/.thunderbird/hj38ek1r.default-release/
+user/home/.thunderbird/hj38ek1r.default-release/*
+!user/home/.thunderbird/hj38ek1r.default-release/prefs.js
+!user/home/.thunderbird/hj38ek1r.default-release/logins.json
+!user/home/.thunderbird/hj38ek1r.default-release/key4.db
+!user/home/.thunderbird/hj38ek1r.default-release/cert9.db
+
+# Estado local de sesiones gráficas y D-Bus
+**/.Xauthority
+**/.dbus/
+**/.xsession-errors
+**/.local/share/Trash/
+**/cookies.txt
+**/.config/mimeapps.list
+**/.local/share/applications/mimeapps.list
+
+# Datos personales y dinámicos de Thunderbird
+**/Crash Reports/
+**/.parentlock
+**/AlternateServices.txt
+**/SiteSecurityServiceState.txt
+**/addonStartup.json.lz4
+**/addons.json
+**/compatibility.ini
+**/directoryTree.json
+**/extension-preferences.json
+**/handlers.json
+**/abook.sqlite*
+**/blist.sqlite*
+**/calendar-data/
+**/cookies.sqlite*
+**/favicons.sqlite*
+**/formhistory.sqlite*
+**/history.sqlite*
+**/openpgp.sqlite*
+**/encrypted-openpgp-passphrase.txt
+**/webappsstore.sqlite*
+**/mailViews.dat
+**/pkcs11.txt
+**/search.json.mozlz4
+**/times.json
+**/virtualFolders.dat
+
+# En Thunderbird solo se versiona la configuración necesaria
+user/home/.thunderbird/
+!user/home/.thunderbird/
+user/home/.thunderbird/*
+!user/home/.thunderbird/profiles.ini
+!user/home/.thunderbird/hj38ek1r.default-release/
+user/home/.thunderbird/hj38ek1r.default-release/*
+!user/home/.thunderbird/hj38ek1r.default-release/prefs.js
+!user/home/.thunderbird/hj38ek1r.default-release/logins.json
+!user/home/.thunderbird/hj38ek1r.default-release/key4.db
+!user/home/.thunderbird/hj38ek1r.default-release/cert9.db
+user/home/.local/share/applications/userapp-Thunderbird-INWTA3.desktop
+user/home/.thunderbird/hj38ek1r.default-release/logins.json
+user/home/.thunderbird/hj38ek1r.default-release/key4.db
+user/home/.thunderbird/hj38ek1r.default-release/cert9.db

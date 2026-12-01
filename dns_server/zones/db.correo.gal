@@ -1,0 +1,12 @@
+$TTL 604800
+@       IN      SOA     ns.correo.gal. admin.correo.gal. (
+                        2026112401
+                        604800
+                        86400
+                        2419200
+                        604800 )
+
+@       IN      NS      ns.correo.gal.
+ns      IN      A       172.20.0.10
+mail    IN      A       172.20.0.13
+@       IN      MX 10   mail.correo.gal.
