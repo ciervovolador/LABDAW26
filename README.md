@@ -3,7 +3,9 @@
 
 Laboratorio práctico que simula a infraestrutura tecnolóxica dunha pequena empresa mediante contedores Docker. Inclúe servizos web, base de datos, DNS, correo electrónico, proxy e monitorización, así como dous postos de traballo para realizar prácticas de seguridade.
 
+
 ![Arquitectura do laboratorio](network.png)
+
 
 ## 1. Obxectivo
 
