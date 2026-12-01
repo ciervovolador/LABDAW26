@@ -1,152 +1,209 @@
-# Laboratorio CTF con Docker – Modo de uso
+# Proxecto integrado CS DAW
+## Laboratorio CTF con Docker
 
-> **Aviso legal**: Este laboratorio es **exclusivamente educativo**. No expongas servicios a Internet ni utilices los contenedores para actividades fuera del entorno de prácticas.
+Laboratorio práctico que simula a infraestrutura tecnolóxica dunha pequena empresa mediante contedores Docker. Inclúe servizos web, base de datos, DNS, correo electrónico, proxy e monitorización, así como dous postos de traballo para realizar prácticas de seguridade.
 
-![Arquitectura](network.png)
 
-## ¿Qué es?
-Un laboratorio “**Capture The Flag**” (CTF) que simula una mini‑empresa con servicios reales (web, base de datos, correo, DNS y monitorización) desplegados con **Docker**. Incluye dos puestos de trabajo:
+## 1. Obxectivo
 
-- **Attacker** (equipo del alumno atacante)
-- **User** (usuario corporativo con cliente de correo)
+O obxectivo é dispoñer dun escenario controlado no que practicar a administración de sistemas, a análise de redes e a identificación e explotación de vulnerabilidades.
 
-Todo corre en tu máquina y es reproducible con `docker compose`.
+O laboratorio inclúe dous postos de traballo:
 
----
+- **Attacker:** equipo destinado ás tarefas de recoñecemento, análise e prácticas de seguridade.
+- **User:** equipo que simula un posto corporativo, cun escritorio gráfico e un cliente de correo preconfigurado.
 
-## Requisitos
-- Docker Desktop o Docker Engine ≥ 24
-- Docker Compose V2 (`docker compose …`)
-- 6–8 GB de RAM libres recomendados
-- Puertos libres en el host (por defecto): **80**, **443**, **3000**, **53/udp**, **6080**, **6081**, **2227**  
-  > Si alguno está ocupado, ajusta los *ports* en `docker-compose.yml`.
+A infraestrutura desprégase con Docker Compose e está pensada para executarse nun equipo anfitrión.
 
----
+> **Aviso de seguridade:** este laboratorio é exclusivamente educativo. Non expoñas os servizos a Internet nin utilices os contedores para actividades fóra do entorno de prácticas. Os portos publicados por Docker poden quedar accesibles desde outras máquinas da rede, segundo a configuración do equipo anfitrión e do firewall.
 
-## Arranque rápido
+## 2. Requisitos
+
+- Docker Engine 24 ou superior.
+- Docker Compose V2.
+- Recoméndanse entre 6 e 8 GB de memoria RAM libres.
+- Espazo suficiente en disco para as imaxes, os contedores e os datos persistentes.
+- Dispoñibilidade dos portos do equipo anfitrión indicados na sección de accesos.
+
+## 3. Despregamento
+
+Clona o repositorio:
+
 ```bash
-# 1) Clona el repositorio
-git clone https://github.com/ciervovolador/LABDAW26
+git clone https://github.com/ciervovolador/LABDAW26.git
 cd LABDAW26
+```
 
-# 2) Levanta el laboratorio
-docker compose up -d
+Constrúe as imaxes e inicia os servizos:
 
-# 4) Verifica
+```bash
+docker compose up -d --build
+```
+
+Comproba o estado dos contedores:
+
+```bash
 docker compose ps
 ```
-> Para **parar**: `docker compose down`  
-> Para **parar y limpiar volúmenes** (reset total): `docker compose down -v`
 
----
+Consulta os rexistros:
 
-## Arquitectura (resumen)
-- **Red Pública** `203.0.113.0/20` → *Attacker* + *Router*
-- **Red Privada** `172.20.0.0/24` → DNS, Apache, MySQL, Mail, Grafana, User
-- **Red de Ataque** `10.20.30.0/24` → Attacker (aislado para pivoting)
-
-Dominios **internos** resueltos por el DNS del laboratorio:
-- `www.inseguracorp.com` → **Apache (web vulnerable)**
-- `correo.gal` → **Mail (correo)**
-
-> Los dominios anteriores **resuelven dentro del laboratorio**. Desde tu host puedes usar **localhost** o añadir una entrada en `/etc/hosts` si quieres acceder por nombre (ver *FAQ*).
-
----
-
-## Servicios y accesos
-| Rol / Servicio | Cómo acceder desde tu **host** | Notas |
-|---|---|---|
-| **Attacker – noVNC (escritorio web)** | `http://localhost:6081` | Navegador con herramientas (Nmap, Metasploit, etc.). |
-| **User – noVNC (escritorio web)** | `http://localhost:6080` | Cliente de correo **Thunderbird** preconfigurado. |
-| **Web vulnerable (Apache)** | `http://localhost` (o `:80`) | Internamente: `http://www.inseguracorp.com`. |
-| **Grafana** | `http://localhost:3000` | Panel de monitorización (incluye flag). |
-| **DNS** | puerto **53/udp** | Usado por Attacker y User dentro del lab. |
-| **SSH Attacker (opcional)** | `ssh -p 2227 user@localhost` | Si está habilitado en `docker-compose.yml`. |
-
-**noVNC** te permite trabajar con **entornos gráficos** sin instalar nada en tu equipo.  
-- Attacker: `http://localhost:6081`  
-- User: `http://localhost:6080`
-
----
-
-## Modo de uso (paso a paso)
-
-### A) Empezar como **Attacker** (práctica ofensiva)
-1. Abre `http://localhost:6081` → **escritorio Attacker**.
-2. Reconocimiento con **Nmap** de los servicios publicados (53, 80/443, 3000).
-3. Entra a `http://www.inseguracorp.com` (DNS interno lo resuelve) y explora vulnerabilidades (SQLi, XSS, CSRF).
-4. (Opcional) Envía un **correo** desde el **formulario** de la web vulnerable a un usuario interno (*User*).
-
-### B) Empezar como **User** (simulación de víctima)
-1. Abre `http://localhost:6080` → **escritorio User**.
-2. Abre **Thunderbird**: está **configurado** contra el servidor de correo del laboratorio (`correo.gal`).
-3. Revisa los mensajes recibidos (p. ej., enviados desde el **formulario** de la web) y navega a la web corporativa.
-
----
-
-## Comandos útiles
 ```bash
-# Ver logs de un servicio
-docker compose logs -f apache
-docker compose logs -f mail
+docker compose logs -f
+```
 
-# Entrar a un contenedor
+Para deter o laboratorio:
+
+```bash
+docker compose down
+```
+
+## 4. Arquitectura de rede
+
+O laboratorio utiliza tres redes Docker independentes:
+
+| Rede | Subrede | Uso |
+|---|---|---|
+| `red_privada` | `172.20.0.0/24` | Comunicación entre os servizos internos |
+| `red_publica` | `203.0.113.0/24` | Rede pública simulada |
+| `red_ataque` | `10.20.30.0/24` | Rede destinada ao escenario de ataque |
+
+### Enderezos IP
+
+| Servizo | Enderezo IP |
+|---|---|
+| DNS Server | `172.20.0.10` |
+| Apache Server | `172.20.0.11` |
+| MySQL Server | `172.20.0.12` |
+| Mail Server | `172.20.0.13` |
+| Proxy Server | `172.20.0.14` |
+| Grafana Server | `172.20.0.15` |
+| User | `172.20.0.5` |
+| Router, rede privada | `172.20.0.254` |
+| Router, rede pública simulada | `203.0.113.20` |
+| Attacker, rede pública simulada | `203.0.113.30` |
+| Attacker, rede de ataque | `10.20.30.5` |
+
+O contedor `router` conecta a rede privada coa rede pública simulada e ten habilitado o reenvío IPv4. O contedor `attacker` está conectado á rede pública simulada e á rede de ataque.
+
+### Resolución DNS
+
+O servidor DNS interno utiliza os seguintes nomes no escenario:
+
+- `www.inseguracorp.com`: aplicación web corporativa.
+- `correo.gal`: dominio de correo electrónico.
+- `mail.correo.gal`: servidor de correo.
+
+A resolución destes nomes está pensada para o entorno de redes do laboratorio.
+
+## 5. Servizos e accesos
+
+Os seguintes son os portos publicados no equipo anfitrión segundo a configuración actual de `docker-compose.yml`.
+
+| Servizo | Acceso desde o equipo anfitrión |
+|---|---|
+| Apache, HTTP | `http://localhost:8080` |
+| Apache, HTTPS | `https://localhost:8443` |
+| MySQL | `localhost:3306` |
+| Proxy | `localhost:3128` |
+| Grafana | `http://localhost:3000` |
+| Escritorio User, noVNC | `http://localhost:6080` |
+| Escritorio Attacker, noVNC | `http://localhost:6081` |
+
+### Acceso SSH aos contedores
+
+| Contedor | Porto SSH no equipo anfitrión |
+|---|---:|
+| `apache_server` | `2222` |
+| `mysql_server` | `2223` |
+| `dns_server` | `2224` |
+| `router` | `2225` |
+| `proxy_server` | `2226` |
+| `attacker` | `2227` |
+
+O servidor de correo non ten portos publicados directamente no equipo anfitrión. O DNS tampouco publica o porto 53 no anfitrión: a súa utilización está prevista dentro das redes Docker.
+
+## 6. Uso dos postos de traballo
+
+### Attacker
+
+Accede ao escritorio gráfico desde:
+
+```text
+http://localhost:6081
+```
+
+Este posto está conectado á rede pública simulada e á rede de ataque. Pódese utilizar para realizar tarefas de recoñecemento, análise de servizos e prácticas controladas sobre a infraestrutura.
+
+### User
+
+Accede ao escritorio gráfico desde:
+
+```text
+http://localhost:6080
+```
+
+O posto User simula un equipo corporativo e inclúe un cliente de correo preconfigurado para traballar co servidor de correo do laboratorio.
+
+## 7. Administración
+
+Consultar o estado dos servizos:
+
+```bash
+docker compose ps
+```
+
+Consultar os rexistros dun servizo concreto:
+
+```bash
+docker compose logs -f apache_server
+docker compose logs -f mysql_server
+docker compose logs -f dns_server
+docker compose logs -f mail_server
+```
+
+Abrir unha shell nun contedor:
+
+```bash
 docker compose exec attacker bash
 docker compose exec user bash
-
-# Reiniciar sólo la web
-docker compose restart apache
-
-# Reset completo (¡borra datos!)
-docker compose down -v
-docker volume prune -f
 ```
 
----
+Reiniciar un servizo:
 
-## FAQ / Problemas comunes
-
-**1) El puerto 53/80/443/3000/6080/6081/2227 ya está en uso.**  
-Edita los *ports* en `docker-compose.yml` o libera el puerto en tu sistema.
-
-**2) noVNC no carga.**  
-Comprueba que el servicio está **up/healthy**:
 ```bash
-docker compose ps
-docker compose logs -f attacker
+docker compose restart apache_server
 ```
-Si es necesario, reinicia: `docker compose restart attacker user`.
 
-**3) ¿Cómo vuelvo al estado inicial?**  
-`docker compose down -v && docker volume prune -f` (elimina datos/flags generados).
+Deter e eliminar os contedores e as redes creadas por Compose:
 
----
-
-## Alcance y limitaciones
-- **Modo monousuario**: un atacante y un usuario por despliegue.
-- No incluye aún **IDS/IPS** ni **SIEM** (previsto en el roadmap).
-- Escenarios base (web, correo, pivoting, DNS) pensados para prácticas de 2–4 horas.
-
-**Roadmap**
-- Multiusuario y *scoreboard* para clases/CTFs.
-- Integración **Wazuh/Suricata** y recolección de eventos.
-- Más escenarios (APIs, IoT, cloud) y automatización (Terraform/Ansible).
-
----
-
-## Estructura del repo (sugerida)
+```bash
+docker compose down
 ```
-LABDAW26/
-├─ docker-compose.yml
-├─ .env.example
-├─ src/                 # configuraciones de servicios (apache, mail, dns, grafana, etc.)
-├─ network.png          # diagrama de red (PNG)
-└─ README.md
 
----
+**Persistencia dos datos:** o servidor de correo utiliza directorios do equipo anfitrión montados nos contedores. Eliminar os contedores non elimina automaticamente eses ficheiros. O comando `docker compose down -v` tampouco elimina os datos dos directorios montados mediante bind mounts. Antes de borrar datos, comproba que directorios estás a utilizar.
 
-## Créditos y licencia
-TFM – Laboratorio CTF con Docker  
-Autor: Diego José García Rodríguez — Máster en Ciberseguridad  
-Repositorio: `ciervovolador/LABDAW26`  
-Licencia: MIT 
+## 8. Estrutura do proxecto
+
+O repositorio contén os ficheiros de configuración, construción e datos necesarios para os servizos do laboratorio. Entre os directorios principais están:
+
+- `apache_server/`
+- `attacker/`
+- `dns_server/`
+- `grafana_server/`
+- `mail_server/`
+- `mysql_server/`
+- `proxy_server/`
+- `router/`
+- `user/`
+- `maildata/`
+
+O ficheiro `docker-compose.yml` define os servizos, as redes, os enderezos IP, os portos publicados e os volumes.
+
+## 9. Autoría
+
+**Proxecto integrado CS DAW**
+
+Autor: Diego José García Rodríguez
+
+Repositorio: [ciervovolador/LABDAW26](https://github.com/ciervovolador/LABDAW26)
